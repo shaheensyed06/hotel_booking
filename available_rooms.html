@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align:center;">Available Rooms</h2>
+<div class="room-container">
+    {% if rooms %}
+        {% for room in rooms %}
+            <a href="{{ url_for('book_room', room_id=room.id) }}">
+                <div class="available-room-box {% if room.star == 4 %}four-star{% else %}five-star{% endif %}">
+                    <h3>Room {{ room.room_number }}</h3>
+                    <p>Star: {{ room.star }}</p>
+                    <p>Price: ₹{{ room.price }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;">No rooms available currently.</p>
+    {% endif %}
+</div>
+{% endblock %}

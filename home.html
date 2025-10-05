@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-header">
+    <h1>Welcome to Hotel</h1>
+    <p class="quote">“Experience luxury and comfort at every stay.”</p>
+</div>
+
+<div class="star-boxes-container">
+
+    <!-- 4-Star Box -->
+    <div class="star-box four-star">
+        <h2 class="collapsible">4-Star Rooms</h2>
+        <div class="rooms-inner content">
+            {% for room in four_star_rooms %}
+                <a href="{{ url_for('book_room', room_id=room.id) }}">
+                    <div class="room-number">Room {{ room.room_number }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 5-Star Box -->
+    <div class="star-box five-star">
+        <h2 class="collapsible">5-Star Rooms</h2>
+        <div class="rooms-inner content">
+            {% for room in five_star_rooms %}
+                <a href="{{ url_for('book_room', room_id=room.id) }}">
+                    <div class="room-number">Room {{ room.room_number }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll(".collapsible").forEach(function(header) {
+    header.addEventListener("click", function() {
+        let content = this.nextElementSibling;
+        content.style.display = (content.style.display === "block") ? "none" : "block";
+    });
+});
+</script>
+{% endblock %}
